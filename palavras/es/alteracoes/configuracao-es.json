@@ -10,6 +10,8 @@
   "vowels": "AEIOUY",
   "tileTotal": 100,
   "blanks": 2,
+  // Combinações que são numeração romana válida (XIV, MCM) saem; as palavras verdadeiras estão na allowlist
+  "excludeRomanNumerals": true,
   // Peças afinadas com o TileTuner (2026-10-09, 400 partidas no Médio): menos A que a frequência (A17 dava muitos suportes AAA); Q vale 8 (precisa de QUE/QUI e sobra no fim quase metade das vezes); G 3, J 5.
   "tiles": [
     { "letter": "A", "count": 13, "value":  1 },

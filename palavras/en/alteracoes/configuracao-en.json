@@ -11,6 +11,8 @@
   "vowels": "AEIOUY",
   "tileTotal": 100,
   "blanks": 2,
+  // Combinações que são numeração romana válida (XIV, MCM) saem; as palavras verdadeiras estão na allowlist
+  "excludeRomanNumerals": true,
   // Peças afinadas com o TileTuner (2026-10-09, 400 partidas no Médio): S só 5 (a ENABLE tem plurais a mais, como no Scrabble), vogais equilibradas; valores pela raridade e pela dificuldade medida.
   "tiles": [
     { "letter": "A", "count":  9, "value":  1 },
@@ -51,15 +53,9 @@
           "credit": "ENABLE word list (Enhanced North American Benchmark Lexicon)",
           "license": "Public domain",
           "url": "https://github.com/dolph/dictionary"
-        },
-        {
-          "aff": "../sources/en/en_US.aff", "dic": "../sources/en/en_US.dic",
-          "credit": "SCOWL / en_US Hunspell dictionary (Kevin Atkinson and contributors)",
-          "license": "SCOWL licence (permissive, with copyright notice)",
-          "url": "http://wordlist.aspell.net/",
-          // palavras tabu marcadas pelo SCOWL com NOSUGGEST
-          "skipNoSuggest": true
         }
+        // Sem o corretor en_US (Hunspell) desde 2026-11: trazia abreviaturas (yr, av, etc, govt) e
+        // jargão técnico (grep, stdio). As palavras modernas que fazem falta estão na allowlist.
       ]
     }
   ]

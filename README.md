@@ -11,11 +11,11 @@ Este repositório contém:
 
 | Ficheiro | Variante | Palavras |
 |---|---|---:|
-| [`palavras/pt/palavras-pt_PT.txt`](palavras/pt/palavras-pt_PT.txt) | Português de Portugal | 372 172 |
-| [`palavras/pt/palavras-pt_BR.txt`](palavras/pt/palavras-pt_BR.txt) | Português do Brasil | 1 852 795 |
-| [`palavras/en/palavras-en.txt`](palavras/en/palavras-en.txt) | English | 171 399 |
-| [`palavras/es/palavras-es.txt`](palavras/es/palavras-es.txt) | Español | 580 539 |
-| [`palavras/fr/palavras-fr.txt`](palavras/fr/palavras-fr.txt) | Français | 401 972 |
+| [`palavras/pt/palavras-pt_PT.txt`](palavras/pt/palavras-pt_PT.txt) | Português de Portugal | 384 352 |
+| [`palavras/pt/palavras-pt_BR.txt`](palavras/pt/palavras-pt_BR.txt) | Português do Brasil | 1 852 796 |
+| [`palavras/en/palavras-en.txt`](palavras/en/palavras-en.txt) | English | 168 665 |
+| [`palavras/es/palavras-es.txt`](palavras/es/palavras-es.txt) | Español | 580 538 |
+| [`palavras/fr/palavras-fr.txt`](palavras/fr/palavras-fr.txt) | Français | 401 971 |
 
 Uma palavra por linha, em maiúsculas, sem acentos, codificação UTF-8. No português o Ç mantém-se e
 no espanhol o Ñ mantém-se (são peças do jogo); no francês Œ e Æ passam a OE e AE.
@@ -27,9 +27,7 @@ No português, uma palavra válida nas duas variantes aparece nos dois ficheiros
 |---|---|---|---|
 | pt_PT | Dicionário pt_PT do Projecto Natura — https://natura.di.uminho.pt | José João Almeida, Rui Vilela, Alberto Simões (Departamento de Informática, Universidade do Minho) | MPL 1.1 (o original é distribuído em GPL 2 / LGPL 2.1 / MPL 1.1) |
 | pt_BR | VERO — Verificador Ortográfico do LibreOffice — https://pt-br.libreoffice.org/projetos/projeto-vero-verificador-ortografico/ | Raimundo Santos Moura e equipa | MPL (o original é distribuído em LGPL 3 / MPL) |
-
 | en | ENABLE (Enhanced North American Benchmark Lexicon) — lista `enable1.txt` | Alan Beale, M. Cooper e colaboradores | Domínio público |
-| en | SCOWL / dicionário Hunspell en_US — http://wordlist.aspell.net/ | Kevin Atkinson e colaboradores | Licença SCOWL (ver abaixo) |
 | es | Diccionario es_ES del proyecto RLA-ES — https://github.com/sbosio/rla-es | Santiago Bosio e colaboradores | MPL 1.1 (o original é distribuído em GPL 3 / LGPL 3 / MPL 1.1) |
 | fr | Dictionnaire « Classique » de Grammalecte — https://grammalecte.net/ | Olivier R. e colaboradores | MPL 2.0 |
 
@@ -49,9 +47,17 @@ As listas foram geradas automaticamente a partir dos ficheiros Hunspell (`.dic` 
    - no dicionário pt_BR, algumas regras de afixos que geram formas que não são palavras isoladas
      (radicais de ênclise/mesóclise como "amaremo", aumentativos e diminutivos gerados
      automaticamente) — a lista completa, com o motivo de cada uma, está em
-     [`configuracao-pt.json`](palavras/pt/alteracoes/configuracao-pt.json) (secção `dropRules`).
-3. Os acentos foram retirados (Á→A, Ê→E, Õ→O, …); o Ç mantém-se.
-4. Foram excluídas manualmente as palavras de [`excluidas.txt`](palavras/pt/alteracoes/excluidas.txt)
+     [`configuracao-pt.json`](palavras/pt/alteracoes/configuracao-pt.json) (secção `dropRules`);
+   - combinações que são numeração romana (XIV, MCM…), exceto palavras verdadeiras (LI, MI, VI).
+3. Completadas no pt_PT as formas que faltam no dicionário Natura, quando o dicionário pt_BR (VERO) as tem:
+   - conjugações dos verbos regulares em -ar que o Natura não conjuga por completo;
+   - plurais regulares (-s, -es) de nomes e adjetivos sem regra de plural (ex.: ANGRAS, PELICANOS);
+   - femininos (-a, -as) de adjetivos sem regra de feminino (ex.: MAMÍFERA, FORÇUDA).
+
+   Só se acrescentam formas que já existem no pt_BR; os critérios estão em
+   [`configuracao-pt.json`](palavras/pt/alteracoes/configuracao-pt.json) (`borrowFormsFrom` e `inflectFrom`).
+4. Os acentos foram retirados (Á→A, Ê→E, Õ→O, …); o Ç mantém-se.
+5. Foram excluídas manualmente as palavras de [`excluidas.txt`](palavras/pt/alteracoes/excluidas.txt)
    (abreviaturas, interjeições, estrangeirismos e restos de regras do corretor) e acrescentadas as de
    [`acrescentadas.txt`](palavras/pt/alteracoes/acrescentadas.txt).
 
@@ -60,9 +66,9 @@ As listas foram geradas automaticamente a partir dos ficheiros Hunspell (`.dic` 
 O mesmo processo, com a configuração de cada língua em `palavras/<língua>/alteracoes/configuracao-<língua>.json`
 e as listas manuais em `excluidas.txt` e `acrescentadas.txt` da mesma pasta. Diferenças:
 
-- **Inglês:** junção da lista ENABLE com todas as formas do dicionário en_US; retiradas as palavras
-  marcadas como tabu no SCOWL e insultos; acrescentadas palavras de 2 letras atuais (QI, ZA, OK…)
-  e interjeições sem vogal (HMM, SHH…).
+- **Inglês:** só a lista ENABLE (o dicionário en_US deixou de ser usado por trazer abreviaturas como
+  YR ou AV); retirados insultos; acrescentadas palavras de 2 letras atuais (QI, ZA, OK…),
+  interjeições sem vogal (HMM, SHH…) e palavras modernas que faltam na ENABLE (EMAIL, APP, BLOG…).
 - **Espanhol:** retiradas as palavras com K ou W (menos de 0,05% das palavras) e as abreviaturas que o
   corretor aceita (AVD, IZQ, SRA…).
 - **Francês:** retiradas as entradas marcadas como símbolos e unidades (flag `||`: KM, YD, PPM…) e
@@ -84,16 +90,7 @@ termos da **Mozilla Public License 1.1** — texto completo em [`LICENSE-MPL-1.1
 > The Original Code is the pt_PT dictionary of Projecto Natura (Universidade do Minho) and the
 > pt_BR dictionary of Projeto VERO (LibreOffice). Modifications: see "Alterações" above.
 
-As listas **en** juntam a ENABLE (domínio público) e o SCOWL, distribuído com esta autorização:
-
-> Copyright 2000-2018 by Kevin Atkinson
->
-> Permission to use, copy, modify, distribute and sell these word lists, the associated scripts,
-> the output created from the scripts, and its documentation for any purpose is hereby granted
-> without fee, provided that the above copyright notice appears in all copies and that both that
-> copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson
-> makes no representations about the suitability of this array for any purpose. It is provided
-> "as is" without express or implied warranty.
+A lista **en** é derivada da ENABLE (domínio público), com as alterações indicadas acima.
 
 A lista **es** é trabalho derivado do RLA-ES, distribuída nos termos da **MPL 1.1**
 ([`LICENSE-MPL-1.1.txt`](LICENSE-MPL-1.1.txt)).

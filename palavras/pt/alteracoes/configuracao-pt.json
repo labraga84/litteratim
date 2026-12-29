@@ -17,6 +17,8 @@
   "maxLength": 15,
   "tileTotal": 100,
   "blanks": 2,
+  // Combinações que são numeração romana válida (XIV, MCM) saem; as palavras verdadeiras estão na allowlist
+  "excludeRomanNumerals": true,
   // Peças afinadas com o TileTuner (2026-10-08): quantidades perto da frequência do dicionário,
   // menos um pouco de A (menos suportes AAA); valores pela raridade + dificuldade medida em
   // 3000 partidas simuladas (quanto tempo a letra fica no suporte e quantas vezes sobra no fim).
@@ -51,6 +53,19 @@
   "variants": [
     {
       "id": "PT", "name": "Português (Portugal)",
+      // O Natura não conjuga todos os verbos (ex. auditar só no presente, agenciar sem conjugação):
+      // as formas que o VERO gera para os MESMOS verbos passam a valer também em PT
+      "borrowFormsFrom": "BR",
+      // Só verbos em -ar (1.ª conjugação, regulares: é onde faltam formas) e só as flags de conjugação
+      // do VERO para eles (a = regulares, d = -ear/-iar, h = -guar/-quar). Os verbos em -er/-ir têm
+      // alternâncias (conseguir -> consigais) que o VERO não acerta sempre: ficam como estão no Natura.
+      "borrowRootMatch": "ar$",
+      "borrowFlags": "adh",
+      "borrowDropAdd": "(í?ssi?m[oa]s?|idinh[oa]s?|idão|idões|idonas?|idamente)$",
+      // O Natura tem muitos nomes/adjetivos sem as flags de plural (angra, pelicano) e adjetivos sem
+      // feminino (mamífero, forçudo): o plural regular (-s, -es) e o feminino (-a, -as) passam a valer
+      // em PT se o VERO os tiver. Só nomes e adjetivos; advérbios, preposições e verbos ficam de fora.
+      "inflectFrom": "BR",
       "sources": [ {
         "aff": "../sources/pt_PT/pt_PT.aff", "dic": "../sources/pt_PT/pt_PT.dic",
         "credit": "Dicionário pt_PT do Projecto Natura (J. J. Almeida, R. Vilela, A. Simões — Universidade do Minho)",
@@ -58,7 +73,12 @@
         "url": "https://natura.di.uminho.pt",
         // Marcas na morfologia do dicionário: abreviaturas, numeração romana, pontuação e
         // estrangeirismos (ORIG=ing/fra/lat/jap...). Saem de TODAS as variantes.
-        "excludeMorph": [ "ABR=1", "subcat=rom", "CAT=punct", "ORIG=" ]
+        "excludeMorph": [ "ABR=1", "subcat=rom", "CAT=punct", "ORIG=" ],
+        // Verbos do Natura: as conjugações em falta vêm do VERO (ver borrowFormsFrom)
+        "collectRootsMorph": "CAT=v",
+        // Raízes para inflectFrom: nomes e adjetivos (plural) e só adjetivos (feminino)
+        "inflectRootsMorph": "CAT=(nc|adj|a_nc)[,\\]]",
+        "inflectAdjMorph": "CAT=(adj|a_nc)[,\\]]"
       } ]
     },
     {

@@ -10,6 +10,8 @@
   "vowels": "AEIOUY",
   "tileTotal": 100,
   "blanks": 2,
+  // Combinações que são numeração romana válida (XIV, MCM) saem; as palavras verdadeiras estão na allowlist
+  "excludeRomanNumerals": true,
   // Peças afinadas com o TileTuner (2026-10-09, 600 partidas no Médio): E15 A10 como na frequência; K e W difíceis (10), X/Y/Z fáceis neste léxico (8); G 3.
   "tiles": [
     { "letter": "A", "count": 10, "value":  1 },

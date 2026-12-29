@@ -35,7 +35,6 @@ eh
 ih
 oh
 uh
-xa
 xi
 xo
 pi
@@ -451,7 +450,6 @@ vip
 von
 vus
 xai
-xas
 xes
 xeu
 xie

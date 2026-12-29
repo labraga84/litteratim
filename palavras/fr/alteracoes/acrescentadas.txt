@@ -1,1 +1,8 @@
 # palavras que ficam sempre
+# Palavras verdadeiras que também são numeração romana (não saem com excludeRomanNumerals)
+ci
+dix
+li
+mi
+mix
+xi
